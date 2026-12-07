@@ -12,7 +12,7 @@ in a config file on your disk, readable by anything running under your user acco
 This repository holds the release binaries. The application is closed source.
 
 - Website: https://gribbot-btc-usdc.netlify.app
-- Setup guide: https://gribbot-btc-usdc.netlify.app/docs/Setup%20Guide.html
+- Setup guide: https://gribbot-btc-usdc.netlify.app/docs/setup-guide.html
 
 ![CryptoBot Pro dashboard](https://raw.githubusercontent.com/patampatoum/cryptobot-pro-releases/main/media/dashboard-light.png)
 
@@ -47,7 +47,10 @@ Your machine has to be running for the bot to trade.
 
 ## Install
 
-Windows x64: download `CryptoBot-Pro-Setup-3.0.7.exe` and run it. The binaries are not code signed,
+The current version is 3.0.8, released on 1 December 2026 for Windows and Linux, and on
+7 December 2026 for macOS.
+
+Windows x64: download `CryptoBot-Pro-Setup-3.0.8.exe` and run it. The binaries are not code signed,
 so SmartScreen shows a warning. Click "More info", then "Run anyway". Chocolatey users can run
 `choco install cryptobot-pro`, which downloads the same installer and runs it silently, and upgrade
 with `choco upgrade cryptobot-pro`. Installing or upgrading through Chocolatey closes CryptoBot Pro
@@ -55,14 +58,14 @@ if it is running and opens it when the installer finishes; if the app already up
 newer version, `choco upgrade` leaves it alone. The package source is in `packaging/chocolatey` of
 this repository and the listing is at https://community.chocolatey.org/packages/cryptobot-pro.
 
-Debian and Ubuntu: `sudo apt install ./cryptobot-pro_3.0.7_amd64.deb`
+Debian and Ubuntu: `sudo apt install ./cryptobot-pro_3.0.8_amd64.deb`
 
-Other Linux: download `CryptoBot-Pro-3.0.7.AppImage`, then `chmod +x CryptoBot-Pro-3.0.7.AppImage`
+Other Linux: download `CryptoBot-Pro-3.0.8.AppImage`, then `chmod +x CryptoBot-Pro-3.0.8.AppImage`
 and run it. On Ubuntu 22.04 and later, install FUSE 2 first: `sudo apt install libfuse2`, or
 `sudo apt install libfuse2t64` on releases that ship it under that name, such as Ubuntu 24.04.
 Without it the launch fails with an error about libfuse.so.2.
 
-macOS on Apple Silicon: `CryptoBot-Pro-3.0.7-arm64.dmg`. macOS on Intel: `CryptoBot-Pro-3.0.7.dmg`.
+macOS on Apple Silicon: `CryptoBot-Pro-3.0.8-arm64.dmg`. macOS on Intel: `CryptoBot-Pro-3.0.8.dmg`.
 The build is not notarized, so macOS blocks the first launch. Open System Settings, go to Privacy
 and Security, allow the app there, then open it again. Homebrew users can install the same disk
 image from the developer's tap:
@@ -82,6 +85,19 @@ the macOS builds do not update themselves, but the app checks this releases page
 shows a banner with a link to the new version. The feed is
 https://github.com/patampatoum/cryptobot-pro-releases/releases.atom
 
+On Hyperliquid, 3.0.7 trades the wrong pair, XBTC/USDC instead of UBTC/USDC (XBTC is a token listed
+on 25 November 2026). If you still run 3.0.7 with Hyperliquid, click Pause on the Plan page and keep
+the scheduler paused or stopped until you install 3.0.8. While you are on 3.0.7, do not cancel a
+Hyperliquid cycle. The 3.0.8 release notes list what to check on your Hyperliquid account.
+
+From 3.0.8 on, Restart & Install stops the scheduler and waits up to 2 minutes for running tasks to
+end. If a task is still running after that, the app installs nothing and asks you to retry.
+The 3.0.7 updater leaves the scheduler running. To update from 3.0.7, first click Pause
+on the Plan page, wait for running tasks to end and click Stop Scheduler. Then click Download and
+Restart & Install in the update banner, or quit the app and run your installer. Once 3.0.8 is
+open, click Start Scheduler, then Resume. The release notes give the details:
+https://github.com/patampatoum/cryptobot-pro-releases/releases/tag/v3.0.8
+
 ## For package maintainers
 
 The Windows installer is NSIS, one-click and per-machine, so it asks for elevation. Silent install
@@ -93,14 +109,14 @@ Windows is x86_64 only, there is no arm64 Windows build. Linux ships as a .deb f
 AppImage for x86_64, with no arm64 and no 32-bit build. macOS ships as two .dmg files, one for Apple
 Silicon and one for Intel, neither signed nor notarized.
 
-SHA-256 for 3.0.7:
+SHA-256 for 3.0.8:
 
 ```
-CryptoBot-Pro-Setup-3.0.7.exe    c51fa956df4a66a8c1ede1194c99da6b9bb619591f45543dfef3c9551c35ff97
-cryptobot-pro_3.0.7_amd64.deb    c775f1c536eeda8a1380af3bb3564b437cc98edebfbbcc861d9d289894304f1c
-CryptoBot-Pro-3.0.7.AppImage     2a19ea545a95b2d70016e0f9a5f46370ce09938d63cb9639e4c3497c15537139
-CryptoBot-Pro-3.0.7-arm64.dmg    2f105af0cc8ec9a96bab92d33a9ea7d459bbdb05555408ded483942aabd62012
-CryptoBot-Pro-3.0.7.dmg          ffecf06b03d514e333acb4c97f04b450f7b95cac47b15131750406c40c3798cd
+CryptoBot-Pro-Setup-3.0.8.exe    80c59c70d6e38340c674d13082339e0c81133ddf3be286f7edb0c2f2d4e79b16
+cryptobot-pro_3.0.8_amd64.deb    e097b29ccee23b0dc8eeeebc7a536ef74a3c8ae0b3e81e0eebb6facec5dc23f2
+CryptoBot-Pro-3.0.8.AppImage     3bb3dcde1dce16df4ade17613fab2708e599c80780aa4d9b3931fc582c3c6695
+CryptoBot-Pro-3.0.8-arm64.dmg    e40eee3bc3899a60142f180e6b0d0fe806d83505c4470ce5f6be8b6c52c991a0
+CryptoBot-Pro-3.0.8.dmg          284b2987506f63a50d3e645434d063b5cb4c9412e68555d3ff91ce7df02e370c
 ```
 
 Packaging terms are in the "License and redistribution" section below.
@@ -131,21 +147,21 @@ are taken when the trial starts, and the first charge is on day 91.
 
 ## Live results
 
-My own money, net of real fees. The figures below were generated on 20 October 2026, and the last
-cycle they include closed on 20 October 2026.
+My own money, net of real fees. The figures below were generated on 1 December 2026, and the last
+cycle they include closed on 27 November 2026.
 
-4,359 closed cycles since 19 December 2025, for +507.98 USDC net (573.93 gross, 65.95 paid in fees).
-That is 0.1165 USDC net per cycle on average, on a capital base of 4,761 USDC: 10.67 % since the
-start, 2.32 % over 30 days, 0.34 % over the last 7 days. This is ten months of a single grid on a
-single pair, and the last 30 days alone account for 110.29 of the 507.98 USDC, a little over a
-fifth of the total, so the recent figures are not a yearly rate.
+4,657 closed cycles since 19 December 2025, for +551.44 USDC net (620.95 gross, 69.51 paid in fees).
+That is 0.1184 USDC net per cycle on average, on a capital base of 4,880 USDC: 11.30 % since the
+start, 0.30 % over 30 days, 0.03 % over the last 7 days. This is eleven months of a single grid on
+a single pair, and the last 30 days account for only 14.68 of the 551.44 USDC, under 3 % of the
+total, so the recent figures are not a yearly rate.
 
-All 4,359 closed cycles are winners, which is exactly what the rule above produces: no sell is
+All 4,657 closed cycles are winners, which is exactly what the rule above produces: no sell is
 placed below its buy price plus the expected fees of both legs, and losing positions stay open.
 
 The Hyperliquid part is verifiable on chain at 0xc2E2c523A41F66b09448AC432BEf01ab23cDF2Bd on
-hypurrscan.io, and covers 1,912 of those cycles. The other 2,447 ran on Binance (942), Kraken
-(498), Aster (495), Bitvavo (315) and MEXC (197); Hyperliquid is the only one where a published
+hypurrscan.io, and covers 2,154 of those cycles. The other 2,503 ran on Binance (942), Aster
+(516), Kraken (498), Bitvavo (350) and MEXC (197); Hyperliquid is the only one where a published
 address lets you check the cycles yourself. KuCoin is supported by the app, but I have no cycles of
 my own there.
 
