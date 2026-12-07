@@ -76,9 +76,9 @@ xattr -dr com.apple.quarantine "/Applications/CryptoBot Pro.app"
 ```
 
 Homebrew quarantines the download, and the quarantine flag stops the trading engine inside the
-app, so run the `xattr` line after every install and every upgrade. Upgrade with
-`brew update && brew upgrade --cask patampatoum/tap/cryptobot-pro`. The cask source is at
-https://github.com/patampatoum/homebrew-tap.
+app, so run the `xattr` line after every install and every upgrade. Before you upgrade with
+`brew update && brew upgrade --cask patampatoum/tap/cryptobot-pro`, pause and stop the scheduler
+as described below. The cask source is at https://github.com/patampatoum/homebrew-tap.
 
 Auto-update works on Windows and on the AppImage, the latter from 3.0.4 on. The .deb package and
 the macOS builds do not update themselves, but the app checks this releases page once a day and
@@ -95,7 +95,11 @@ end. If a task is still running after that, the app installs nothing and asks yo
 The 3.0.7 updater leaves the scheduler running. To update from 3.0.7, first click Pause
 on the Plan page, wait for running tasks to end and click Stop Scheduler. Then click Download and
 Restart & Install in the update banner, or quit the app and run your installer. Once 3.0.8 is
-open, click Start Scheduler, then Resume. The release notes give the details:
+open, click Start Scheduler, then Resume. Later updates need the same steps when you install them
+yourself: the macOS dmg, Homebrew, the .deb, Chocolatey, winget, or the Windows installer run by
+hand. On macOS and Linux, if the scheduler kept running during an update, restart it: Pause, wait,
+Stop Scheduler, Start Scheduler, Resume. On Windows, if it did, run the installer again with the
+same steps. The release notes give the details:
 https://github.com/patampatoum/cryptobot-pro-releases/releases/tag/v3.0.8
 
 ## For package maintainers
