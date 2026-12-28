@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>cryptobot-pro</id>
-    <version>3.0.8</version>
+    <version>3.0.9</version>
     <packageSourceUrl>https://github.com/patampatoum/cryptobot-pro-releases/tree/main/packaging/chocolatey</packageSourceUrl>
     <owners>patampatoum</owners>
     <title>CryptoBot Pro</title>
@@ -19,21 +19,27 @@
     <description><![CDATA[
 This package installs CryptoBot Pro. It is trial software: every feature is free for 90 days, after which a paid subscription is required to keep trading. Payment details are collected when the trial starts and the first charge is on day 91. Plans are subscriptions renewed until cancelled: 5.99 USD per month, 29.99 USD billed every 6 months and 49.99 USD billed yearly, plus VAT where applicable. Every plan has the same features and covers one machine.
 
-CryptoBot Pro is a desktop grid trading bot for BTC/USDC spot (BTC/USDT on Aster). The interface is Electron and the trading engine is a local Go binary. There is no CryptoBot Pro account to create. The bot talks to the exchange directly. The app checks GitHub for updates. Once a day, and when you activate the licence, it sends your email to a licence function run by the developer, which asks Stripe whether your subscription is active and neither stores nor logs the email. Telegram is contacted only if you add a Telegram bot token. There is no telemetry.
+CryptoBot Pro is a desktop grid trading bot for BTC/USDC spot (BTC/USDT on Aster). The interface is Electron and the trading engine is a local Go binary. There is no CryptoBot Pro account to create. The bot talks to the exchange directly, and no CryptoBot Pro server receives your exchange or wallet keys. The app checks GitHub for updates. Once a day, and when you activate the licence, it sends your email to a licence function run by the developer, which asks Stripe whether your subscription is active and neither stores nor logs the email. Telegram is contacted only if you add a Telegram bot token. There is no telemetry.
 
-Your exchange keys are stored in plain text in a config file on your own disk. On Binance, Kraken, MEXC, KuCoin and Bitvavo, create the key with trading allowed and withdrawals disabled, and add an IP whitelist where the exchange offers one. On Hyperliquid, connect an API wallet, which can place and cancel orders but cannot withdraw to another address. On Aster the bot signs with an API wallet key: allow spot trading only, disable withdrawals where the option is offered, and keep only the trading capital on that account.
+Your exchange keys, wallet keys and Telegram bot token are encrypted on disk with DPAPI, the data protection built into Windows, under your own Windows account. Keys saved by an earlier version are encrypted automatically at the first start, and a key you type in the app is encrypted before the config file is written. Someone who gets a copy of the config file cannot read the keys encrypted in it. A program that already runs under your Windows account still can, because it can ask Windows for them as the app does. On a new PC you have to type the keys again, so if you connect Hyperliquid with your wallet's own private key, keep a copy of that key somewhere safe. Details: [security page](https://gribbot-btc-usdc.netlify.app/security.html).
+
+On Binance, Kraken, MEXC, KuCoin and Bitvavo, create the key with trading allowed and withdrawals disabled, and add an IP whitelist where the exchange offers one, except on KuCoin, where it can lock you out. On Hyperliquid, connect an API wallet, which can place and cancel orders but cannot withdraw to another address. On Aster the bot signs with an API wallet key: allow spot trading only, disable withdrawals where the option is offered, and keep only the trading capital on that account.
 
 One pair, one strategy: a limit buy below the market, then a sell above the buy price once it fills. A cycle closes only when its sell fills above its buy, so a losing position stays open instead of being sold at a loss. The bot uses no leverage, shorts, futures or signals.
 
-Exchanges: Hyperliquid, Bitvavo, Aster, Kraken, MEXC, KuCoin, and Binance outside the EU. Your machine has to be running for the bot to trade.
+Exchanges: Hyperliquid, Bitvavo, Aster, Kraken, MEXC, Binance (outside the EU) and KuCoin (not for EU citizens, EU companies or anyone in the EU). Your machine has to be running for the bot to trade.
 
 64-bit Windows only. Installing or upgrading through Chocolatey closes CryptoBot Pro if it is running and opens it when the installer finishes. Before you upgrade, click Pause on the Plan page, wait for running tasks to end and click Stop Scheduler. After the upgrade, click Start Scheduler, then Resume. The application is closed source and the installer is not code signed. On Windows, the application can download and install its own updates when you click Update, so the version installed by this package may be behind the one that is running. This package downloads the installer from the vendor's GitHub releases page and verifies its SHA256 checksum.
 
 CryptoBot Pro is a software tool. It is not an investment service and nothing here is financial advice. A grid strategy can lose money, in particular during a long drawdown.
 ]]></description>
-    <releaseNotes>https://github.com/patampatoum/cryptobot-pro-releases/releases/tag/v3.0.8
+    <releaseNotes>https://github.com/patampatoum/cryptobot-pro-releases/releases/tag/v3.0.9
 
-On Hyperliquid the bot trades UBTC/USDC again, chosen by exact token name. Since late November, 3.0.7 has traded XBTC/USDC. If you use Hyperliquid, read the first box of the release notes.</releaseNotes>
+3.0.9 encrypts the exchange keys, wallet keys and Telegram bot token in its config file with DPAPI, under your Windows account. It does this by itself at its first start. Before you upgrade, keep a copy of your Hyperliquid wallet private key if you use one, and follow the scheduler steps in the description.
+
+The Plan page has a new Start with Windows checkbox, off by default. When it is on, the app opens in the tray when you sign in and restarts the scheduler if it was running.
+
+If you come from 3.0.7 and use Hyperliquid, also read https://github.com/patampatoum/cryptobot-pro-releases/releases/tag/v3.0.8</releaseNotes>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />

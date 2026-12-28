@@ -13,8 +13,8 @@ if ($installedVersion -and $packageVersion -and $installedVersion -ge $packageVe
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
   fileType       = 'exe'
-  url64bit       = 'https://github.com/patampatoum/cryptobot-pro-releases/releases/download/v3.0.8/CryptoBot-Pro-Setup-3.0.8.exe'
-  checksum64     = '80c59c70d6e38340c674d13082339e0c81133ddf3be286f7edb0c2f2d4e79b16'
+  url64bit       = 'https://github.com/patampatoum/cryptobot-pro-releases/releases/download/v3.0.9/CryptoBot-Pro-Setup-3.0.9.exe'
+  checksum64     = '855f53c6d4fad7950aecf000a4937116db460df59422998e2319d744f56377a1'
   checksumType64 = 'sha256'
   silentArgs     = '/S --force-run'
   validExitCodes = @(0)
