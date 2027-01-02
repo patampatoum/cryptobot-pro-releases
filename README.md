@@ -94,13 +94,31 @@ Your machine has to be running for the bot to trade.
 The current version is 3.0.9, released on 28 December 2026 for Windows, Linux and macOS.
 
 Windows x64: download `CryptoBot-Pro-Setup-3.0.9.exe` and run it. The binaries are not code signed,
-so SmartScreen shows a warning. Click "More info", then "Run anyway". Chocolatey users can run
-`choco install cryptobot-pro`, which downloads the same installer and runs it silently, and upgrade
-with `choco upgrade cryptobot-pro`. Installing or upgrading through Chocolatey closes CryptoBot Pro
-if it is running and opens it when the installer finishes; if the app already updated itself to a
-newer version, `choco upgrade` leaves it alone. Chocolatey reviews each version before it publishes
-it, so the package can be behind this page for a while. The package source is in
-`packaging/chocolatey` of this repository and the listing is at
+so SmartScreen shows a warning. Click "More info", then "Run anyway".
+
+On Windows 11 and on Windows 10 from version 1809, you can also install CryptoBot Pro from a
+terminal with winget, Microsoft's package manager:
+
+```
+winget install CryptoBotPro.CryptoBotPro
+```
+
+The command downloads the same installer, checks its SHA-256 against the one in the package manifest
+and runs it silently. Windows asks for administrator rights. To upgrade, first pause and stop the
+scheduler as described under [Update](#update), then run `winget upgrade CryptoBotPro.CryptoBotPro`.
+The installer closes the app if it is running, but leaves the scheduler running. Neither command
+opens the app when the installer finishes, so start it from the Start menu or the desktop shortcut.
+A new version appears in winget only after it is submitted and reviewed there, so the package can be
+behind this page for a while; the update banner in the app does not wait for it. The manifest is in
+the winget community repository at
+https://github.com/microsoft/winget-pkgs/tree/master/manifests/c/CryptoBotPro/CryptoBotPro.
+
+Chocolatey users can run `choco install cryptobot-pro`, which downloads the same installer and runs
+it silently, and upgrade with `choco upgrade cryptobot-pro`. Installing or upgrading through
+Chocolatey closes CryptoBot Pro if it is running and opens it when the installer finishes; if the
+app already updated itself to a newer version, `choco upgrade` leaves it alone. Chocolatey reviews
+each version before it publishes it, so the package can be behind this page for a while. The package
+source is in `packaging/chocolatey` of this repository and the listing is at
 https://community.chocolatey.org/packages/cryptobot-pro.
 
 Debian and Ubuntu: `sudo apt install ./cryptobot-pro_3.0.9_amd64.deb`
@@ -149,10 +167,15 @@ scheduler starts again when the app reopens. If a task is still running after th
 nothing is installed and the scheduler stays stopped: click Restart & Install again, or Start
 Scheduler on the Plan page.
 
-By hand (macOS dmg, .deb, Windows installer, Homebrew or Chocolatey): on the Plan page, click Pause,
-wait for running tasks to end (3 hours at most) and click Stop Scheduler. Quit the app, install the
-update, open the app again, then click Start Scheduler and Resume. If the scheduler kept running
-during the update, go through the same steps again. On macOS and Linux you can skip the reinstall.
+By hand (macOS dmg, .deb, Windows installer, winget, Homebrew or Chocolatey): on the Plan page,
+click Pause, wait for running tasks to end (3 hours at most) and click Stop Scheduler. Quit the app,
+install the update, open the app again, then click Start Scheduler and Resume. If the scheduler kept
+running during the update, go through the same steps again, with the Windows installer if you used
+winget or Chocolatey: they skip a version that is already installed. On macOS and Linux you can skip
+the reinstall.
+
+`winget upgrade --all` includes CryptoBot Pro, even a copy you installed by hand, and does not stop
+the scheduler: run `winget pin add CryptoBotPro.CryptoBotPro` once to leave it out.
 
 From 3.0.7, follow the steps for an update by hand even if you use the banner, because its Restart &
 Install leaves the scheduler running: click Stop Scheduler before you click Download. If you use
